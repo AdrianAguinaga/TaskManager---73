@@ -32,6 +32,23 @@ function loadTask()
     })
 }
 
+function displayTask(task){
+    let syntax = `
+    <div class="task" style="border-color:${task.color}">
+      <div class="info">
+        <h4>${task.title}</h4>
+        <p>${task.desc}</p>
+      </div>
+      <label class="status">${task.status}</label>
+      <div class="date-budget">
+        <label>Due: ${task.date}</label>
+        <label>Budget: $${task.budget}</label>
+      </div>
+    </div>`;
+    // inject the new HTML into the list 
+    $(".list").append(syntax);
+}
+
 function init()
 {
     console.log("hello from the init!");
