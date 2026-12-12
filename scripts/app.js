@@ -1,3 +1,5 @@
+//this is just a variable that i will use instead of using the entire link
+const ServerName = "https://106api-b0bnggbsgnezbzcz.westus3-01.azurewebsites.net/api/tasks";
 function saveTask()
 {
     // 1.Get values from the DOM
@@ -11,9 +13,47 @@ function saveTask()
     //2. Create an Object using our class 
     const taskToSave = new Task(title,desc,color,date,status,budget);
     console.log(taskToSave);
+
+    // 3. Send to the server
+    $.ajax({
+        type: "POST", // HTTP Verb: CREATE
+        url: ServerName,
+        //here is the difference 
+        data: JSON.stringify(taskToSave),
+        contentType:"application/json",// xml could be the legacy version
+        //
+        success: function(created){
+            console.log(created);
+            loadTask();
+        },
+        error: function(notcreated){
+            console.log(notcreated);
+        }
+    })
+
 }
-//this is just a variable that i will use instead of using the entire link
-const ServerName = "https://106api-b0bnggbsgnezbzcz.westus3-01.azurewebsites.net/api/tasks";
+
+function updateTask(){
+    $.ajax(
+        {
+            type:"PUT", //HTTP Verb: Update
+            url: "https://106api-b0bnggbsgnezbzcz.westus3-01.azurewebsites.net/api/tasks/1",
+            data: JSON.stringify({
+                title:"hello Vlad",
+                budget: 99999,
+            }),
+            contentType: "application/json",
+            success: function(updated)
+            {
+                console.log(updated);
+            },error: function(notUpdated)
+            {
+                console.log(notUpdated);
+            }
+        }
+    )
+}
+
 
 function loadTask()
 {
@@ -23,6 +63,13 @@ function loadTask()
         dataType:"json",
         success: function(data){
             console.log(data);
+            //load all the messages that we have in to the server
+            //please find a solution to do this.
+            //hint: use a for loop
+            for(let i=0; i<data.length; i++)
+            {
+            displayTask(data[i]);
+            }
         },
         error: function(fail)
         {
