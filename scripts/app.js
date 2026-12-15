@@ -81,7 +81,7 @@ function loadTask()
 
 function displayTask(task){
     let syntax = `
-    <div class="task" style="border-color:${task.color}">
+    <div class="task" id="${task.id}" style="border-color:${task.color}">
       <div class="info">
         <h4>${task.title}</h4>
         <p>${task.desc}</p>
@@ -91,9 +91,38 @@ function displayTask(task){
         <label>Due: ${task.date}</label>
         <label>Budget: $${task.budget}</label>
       </div>
+      <button class="btn-delete"> Delete </button>
     </div>`;
     // inject the new HTML into the list 
     $(".list").append(syntax);
+}
+
+function deleteTask(){
+    // 1. Context. we use "this" to know the specific button that was clicked
+    let btn = $(this);
+    // 2 . find the parent container (i.e. div)
+    let taskElement =  btn.parents(".task");
+    // 3. Extraction: get the id provided by the server. 
+    let id=taskElement.attr("id");
+
+    console.log(id);
+    // 4. Server Commucation
+    $.ajax({
+        type:"DELETE",
+        url: ServerName + "/" + id, 
+
+        success: function(){
+            // Success
+            taskElement.fadeOut(500, function(){
+                $(this).remove();//remove the element from the DOM
+            })
+        },
+        error: function(fails)
+        {
+            console.log(fails);
+        }
+    })
+
 }
 
 function init()
@@ -101,6 +130,8 @@ function init()
     console.log("hello from the init!");
     $("#btnSave").click(saveTask);
     //this is the hook that launch the loadtask fuction
+    // $(".btn-delete").click();
+    $(".list").on("click",".btn-delete", deleteTask);    
     loadTask();
    
 }
